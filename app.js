@@ -103,6 +103,8 @@ let selectedMonth = new Date(today() + "T00:00:00");
 let selectedDate = today();
 let selectedLibraryFile = null;
 let currentImportAnalysis = null;
+let currentImportKind = "text";
+let currentImportRows = [];
 let focusSeconds = 25 * 60;
 let focusTimerId = null;
 
@@ -998,6 +1000,8 @@ function readLibraryFile(event) {
 function readImportFile(event) {
   const file = event.target.files?.[0];
   if (!file) return;
+  currentImportKind = "text";
+  currentImportRows = [];
   $("#importFileName").textContent = file.name;
   $("#importResult").innerHTML = empty("正在读取文件内容...");
   const extension = file.name.split(".").pop().toLowerCase();
@@ -1011,7 +1015,7 @@ function readImportFile(event) {
   }
   const reader = new FileReader();
   reader.onload = () => {
-    setImportedText(String(reader.result || ""), file.name);
+    setImportedText(String(reader.result || ""), file.name, "text");
   };
   reader.onerror = () => {
     $("#importResult").innerHTML = empty("文件读取失败，可以复制内容后粘贴进来");
@@ -1028,7 +1032,7 @@ function readWordFile(file) {
   reader.onload = async () => {
     try {
       const result = await window.mammoth.extractRawText({ arrayBuffer: reader.result });
-      setImportedText(result.value || "", file.name);
+      setImportedText(result.value || "", file.name, "word");
     } catch {
       $("#importResult").innerHTML = empty("Word 文件解析失败。可以复制正文后粘贴到文本框。");
     }
@@ -1048,15 +1052,22 @@ function readExcelFile(file) {
   reader.onload = () => {
     try {
       const workbook = window.XLSX.read(reader.result, { type: "array" });
+      const structuredRows = [];
       const parts = workbook.SheetNames.map((sheetName) => {
         const sheet = workbook.Sheets[sheetName];
         const rows = window.XLSX.utils.sheet_to_json(sheet, { header: 1, blankrows: false });
         const textRows = rows
-          .map((row) => row.map((cell) => String(cell ?? "").trim()).filter(Boolean).join(" | "))
+          .map((row, index) => {
+            const cells = row.map((cell) => String(cell ?? "").trim()).filter(Boolean);
+            const text = cells.join(" | ");
+            if (text) structuredRows.push({ sheetName, rowIndex: index + 1, cells, text });
+            return text;
+          })
           .filter(Boolean);
         return [`【工作表：${sheetName}】`, ...textRows].join("\n");
       });
-      setImportedText(parts.join("\n\n"), file.name);
+      currentImportRows = structuredRows;
+      setImportedText(parts.join("\n\n"), file.name, "excel");
     } catch {
       $("#importResult").innerHTML = empty("Excel 文件解析失败。可以另存为 CSV 后再导入。");
     }
@@ -1067,7 +1078,9 @@ function readExcelFile(file) {
   reader.readAsArrayBuffer(file);
 }
 
-function setImportedText(text, fileName) {
+function setImportedText(text, fileName, kind = "text") {
+  currentImportKind = kind;
+  if (kind !== "excel") currentImportRows = [];
   const clipped = String(text || "").slice(0, 160000);
   $("#importText").value = clipped;
   if (!clipped.trim()) {
@@ -1097,12 +1110,17 @@ function analyzeImport() {
 }
 
 function buildImportAnalysis(text, requirement) {
+  if (currentImportKind === "excel" && currentImportRows.length) {
+    return buildTableImportAnalysis(currentImportRows, text, requirement);
+  }
   const clean = normalizeText(text);
-  const sentences = splitSentences(clean);
+  const topic = detectRequirementTopic(requirement);
+  const scopedText = topic.hasTopic ? scopeTextByRequirement(clean, topic) : clean;
+  const sentences = splitSentences(scopedText);
   const summary = pickSummary(sentences, tokenizeRequirement(requirement));
-  const actions = pickLines(clean, ["待办", "todo", "action", "需要", "请", "负责", "跟进", "完成", "确认", "提交", "整理", "输出", "推进", "发送", "同步", "安排", "截止"]).slice(0, 8);
-  const risks = pickLines(clean, ["风险", "问题", "卡点", "阻塞", "延期", "依赖", "等待", "缺少", "不确定", "无法", "争议", "变更"]).slice(0, 6);
-  const decisions = pickLines(clean, ["结论", "决定", "确认", "采用", "方案", "建议", "目标", "范围", "优先", "共识"]).slice(0, 6);
+  const actions = pickLines(scopedText, ACTION_KEYWORDS).slice(0, 8);
+  const risks = pickLines(scopedText, RISK_KEYWORDS).slice(0, 6);
+  const decisions = pickLines(scopedText, DECISION_KEYWORDS).slice(0, 6);
   return {
     id: makeId("doc"),
     fileName: $("#importFile").files?.[0]?.name || "粘贴文本",
@@ -1113,6 +1131,141 @@ function buildImportAnalysis(text, requirement) {
     decisions,
     createdAt: today()
   };
+}
+
+const ACTION_KEYWORDS = ["待办", "todo", "action", "需要", "请", "负责", "跟进", "完成", "确认", "提交", "整理", "输出", "推进", "发送", "同步", "安排", "截止", "今天", "明天", "本周", "下周", "上传", "交付", "下班前"];
+const RISK_KEYWORDS = ["风险", "问题", "卡点", "阻塞", "延期", "依赖", "等待", "缺少", "不确定", "无法", "争议", "变更", "可能", "未开启", "暂无", "卡住", "优先级"];
+const DECISION_KEYWORDS = ["结论", "决定", "确认", "采用", "方案", "建议", "目标", "范围", "优先", "共识", "计划", "排期", "时间线", "进度", "完成", "进行中", "QA", "测试"];
+
+const REQUIREMENT_HINTS = ["项目", "进展", "进度", "安排", "计划", "排期", "时间线", "风险", "卡点", "待办", "行动项", "负责人", "优先级", "完成", "提交", "交付", "下周", "本周", "今天"];
+
+const LANGUAGE_TOPICS = [
+  { id: "ja", label: "日语", terms: ["日语", "日文", "日本语", "日本語", "日配", "日版", "日语包", "日韩", "日英", "日法", "日西", "ja", "JP"] },
+  { id: "es", label: "西语", terms: ["西语", "西班牙语", "西文", "es", "ES"] },
+  { id: "en", label: "英语", terms: ["英语", "英文", "en", "EN"] },
+  { id: "fr", label: "法语", terms: ["法语", "法文", "fr", "FR"] },
+  { id: "ko", label: "韩语", terms: ["韩语", "韩文", "韩国语", "ko", "KO"] },
+  { id: "de", label: "德语", terms: ["德语", "德文", "de", "DE"] }
+];
+
+function buildTableImportAnalysis(rows, text, requirement) {
+  const topic = detectRequirementTopic(requirement);
+  const rankedRows = rankImportRows(rows, requirement, topic);
+  const relevantRows = rankedRows.filter((item) => item.score > 0).slice(0, 24);
+  const fallbackRows = rankedRows.slice(0, 12);
+  const selectedRows = relevantRows.length ? relevantRows : fallbackRows;
+  const selectedText = selectedRows.map((item) => item.row.text).join("\n");
+  const summary = buildTableSummary(selectedRows, rows.length, topic, requirement);
+  const actions = buildTableSection(selectedRows, ACTION_KEYWORDS, 8);
+  const risks = buildTableSection(selectedRows, RISK_KEYWORDS, 6);
+  const decisions = buildTableSection(selectedRows, DECISION_KEYWORDS, 6);
+  const genericSummary = pickSummary(splitSentences(selectedText || text), tokenizeRequirement(requirement));
+
+  return {
+    id: makeId("doc"),
+    fileName: $("#importFile").files?.[0]?.name || "Excel 表格",
+    requirement,
+    summary: summary.length ? summary : genericSummary,
+    actions: actions.length ? actions : selectedRows.slice(0, 3).map((item) => `跟进：${formatTableRow(item.row)}`),
+    risks,
+    decisions: decisions.length ? decisions : genericSummary.slice(0, 3),
+    createdAt: today()
+  };
+}
+
+function detectRequirementTopic(requirement) {
+  const req = String(requirement || "");
+  const matchedLanguages = LANGUAGE_TOPICS.filter((topic) => topic.terms.some((term) => containsTerm(req, term)));
+  const keywordTerms = [
+    ...tokenizeRequirement(req).filter((term) => term.length >= 2),
+    ...REQUIREMENT_HINTS.filter((term) => req.includes(term))
+  ];
+  const primaryLanguage = matchedLanguages[0] || null;
+  return {
+    hasTopic: matchedLanguages.length > 0 || keywordTerms.length > 0,
+    language: primaryLanguage,
+    positiveTerms: [...new Set([...(primaryLanguage?.terms || []), ...keywordTerms])],
+    negativeTerms: primaryLanguage
+      ? LANGUAGE_TOPICS.filter((topic) => topic.id !== primaryLanguage.id).flatMap((topic) => topic.terms)
+      : []
+  };
+}
+
+function rankImportRows(rows, requirement, topic) {
+  const requirementTokens = tokenizeRequirement(requirement);
+  return rows
+    .map((row, index) => {
+      const text = row.text;
+      const hasPositiveTopic = topic.positiveTerms.some((term) => containsTerm(text, term));
+      const hasNegativeOnly = topic.negativeTerms.some((term) => containsTerm(text, term)) && !hasPositiveTopic;
+      const actionScore = ACTION_KEYWORDS.some((term) => containsTerm(text, term)) ? 2 : 0;
+      const riskScore = RISK_KEYWORDS.some((term) => containsTerm(text, term)) ? 2 : 0;
+      const decisionScore = DECISION_KEYWORDS.some((term) => containsTerm(text, term)) ? 1 : 0;
+      const topicScore = hasPositiveTopic ? 8 : 0;
+      const reqScore = requirementTokens.reduce((sum, token) => sum + (containsTerm(text, token) ? 2 : 0), 0);
+      const earlyScore = Math.max(0, 3 - Math.floor(index / 8));
+      const score = topicScore + reqScore + actionScore + riskScore + decisionScore + earlyScore - (hasNegativeOnly ? 10 : 0);
+      return { row, score, hasPositiveTopic, hasNegativeOnly };
+    })
+    .filter((item) => !item.hasNegativeOnly || item.hasPositiveTopic)
+    .sort((a, b) => b.score - a.score || a.row.sheetName.localeCompare(b.row.sheetName) || a.row.rowIndex - b.row.rowIndex);
+}
+
+function buildTableSummary(selectedRows, totalRows, topic, requirement) {
+  if (!selectedRows.length) return [];
+  const label = topic.language?.label || extractMainRequirementLabel(requirement);
+  const sheetNames = [...new Set(selectedRows.map((item) => item.row.sheetName))].slice(0, 3).join("、");
+  const progressRows = selectedRows.filter((item) => DECISION_KEYWORDS.some((keyword) => containsTerm(item.row.text, keyword))).slice(0, 3);
+  const summary = [
+    label
+      ? `已从 ${totalRows} 行表格记录中筛出 ${selectedRows.length} 条与“${label}”最相关的内容。`
+      : `已从 ${totalRows} 行表格记录中筛出 ${selectedRows.length} 条最相关内容。`,
+    sheetNames ? `主要来源工作表：${sheetNames}。` : ""
+  ].filter(Boolean);
+
+  progressRows.forEach((item) => summary.push(formatTableRow(item.row)));
+  return dedupeList(summary).slice(0, 6);
+}
+
+function buildTableSection(selectedRows, keywords, limit) {
+  return dedupeList(
+    selectedRows
+      .filter((item) => keywords.some((keyword) => containsTerm(item.row.text, keyword)))
+      .map((item) => formatTableRow(item.row))
+  ).slice(0, limit);
+}
+
+function scopeTextByRequirement(text, topic) {
+  const lines = text.split(/\n+/).map((line) => line.trim()).filter(Boolean);
+  const scoped = lines.filter((line) => {
+    const hasPositive = topic.positiveTerms.some((term) => containsTerm(line, term));
+    const hasNegativeOnly = topic.negativeTerms.some((term) => containsTerm(line, term)) && !hasPositive;
+    return hasPositive && !hasNegativeOnly;
+  });
+  return scoped.length ? scoped.join("\n") : text;
+}
+
+function formatTableRow(row) {
+  const usefulCells = row.cells.filter((cell) => cell && !/^Sheet\d*$/i.test(cell));
+  return usefulCells.join(" | ").slice(0, 180);
+}
+
+function extractMainRequirementLabel(requirement) {
+  return tokenizeRequirement(requirement)[0] || "";
+}
+
+function containsTerm(text, term) {
+  const value = String(text || "");
+  const keyword = String(term || "");
+  if (!keyword) return false;
+  if (/^[a-z]{2}$/i.test(keyword)) {
+    return new RegExp(`(^|[^a-zA-Z])${keyword}([^a-zA-Z]|$)`, "i").test(value);
+  }
+  return value.toLowerCase().includes(keyword.toLowerCase());
+}
+
+function dedupeList(items) {
+  return [...new Set(items.map((item) => String(item || "").trim()).filter(Boolean))];
 }
 
 function createTasksFromImport() {
@@ -1514,7 +1667,9 @@ function splitSentences(text) {
 }
 
 function tokenizeRequirement(requirement) {
-  return requirement.split(/[\s,，。；;、]+/).map((item) => item.trim()).filter((item) => item.length >= 2).slice(0, 12);
+  const rawTokens = requirement.split(/[\s,，。；;、]+/).map((item) => item.trim()).filter((item) => item.length >= 2);
+  const hintTokens = REQUIREMENT_HINTS.filter((term) => requirement.includes(term));
+  return [...new Set([...rawTokens, ...hintTokens])].slice(0, 16);
 }
 
 function pickSummary(sentences, keywords) {
