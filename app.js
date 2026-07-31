@@ -999,14 +999,82 @@ function readImportFile(event) {
   const file = event.target.files?.[0];
   if (!file) return;
   $("#importFileName").textContent = file.name;
+  $("#importResult").innerHTML = empty("正在读取文件内容...");
+  const extension = file.name.split(".").pop().toLowerCase();
+  if (extension === "docx") {
+    readWordFile(file);
+    return;
+  }
+  if (["xlsx", "xls"].includes(extension)) {
+    readExcelFile(file);
+    return;
+  }
   const reader = new FileReader();
   reader.onload = () => {
-    $("#importText").value = String(reader.result || "").slice(0, 120000);
+    setImportedText(String(reader.result || ""), file.name);
   };
   reader.onerror = () => {
     $("#importResult").innerHTML = empty("文件读取失败，可以复制内容后粘贴进来");
   };
   reader.readAsText(file, "utf-8");
+}
+
+function readWordFile(file) {
+  if (!window.mammoth) {
+    $("#importResult").innerHTML = empty("Word 解析组件还没有加载完成。请确认网络可访问后刷新页面再试。");
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = async () => {
+    try {
+      const result = await window.mammoth.extractRawText({ arrayBuffer: reader.result });
+      setImportedText(result.value || "", file.name);
+    } catch {
+      $("#importResult").innerHTML = empty("Word 文件解析失败。可以复制正文后粘贴到文本框。");
+    }
+  };
+  reader.onerror = () => {
+    $("#importResult").innerHTML = empty("Word 文件读取失败。");
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+function readExcelFile(file) {
+  if (!window.XLSX) {
+    $("#importResult").innerHTML = empty("Excel 解析组件还没有加载完成。请确认网络可访问后刷新页面再试。");
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const workbook = window.XLSX.read(reader.result, { type: "array" });
+      const parts = workbook.SheetNames.map((sheetName) => {
+        const sheet = workbook.Sheets[sheetName];
+        const rows = window.XLSX.utils.sheet_to_json(sheet, { header: 1, blankrows: false });
+        const textRows = rows
+          .map((row) => row.map((cell) => String(cell ?? "").trim()).filter(Boolean).join(" | "))
+          .filter(Boolean);
+        return [`【工作表：${sheetName}】`, ...textRows].join("\n");
+      });
+      setImportedText(parts.join("\n\n"), file.name);
+    } catch {
+      $("#importResult").innerHTML = empty("Excel 文件解析失败。可以另存为 CSV 后再导入。");
+    }
+  };
+  reader.onerror = () => {
+    $("#importResult").innerHTML = empty("Excel 文件读取失败。");
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+function setImportedText(text, fileName) {
+  const clipped = String(text || "").slice(0, 160000);
+  $("#importText").value = clipped;
+  if (!clipped.trim()) {
+    $("#importResult").innerHTML = empty("没有提取到可用文本。这个文件可能主要是图片、扫描件或受保护内容。");
+    return;
+  }
+  $("#importResult").innerHTML = empty(`已从 ${fileName} 提取 ${clipped.length} 个字符，可以生成总结。`);
 }
 
 function analyzeImport() {

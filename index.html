@@ -364,12 +364,12 @@
           <div class="import-layout">
             <div class="import-source">
               <label class="file-drop">
-                <input id="importFile" type="file" accept=".txt,.md,.csv,.json,.html,.htm">
-                <span>选择文本文件</span>
-                <strong id="importFileName">支持 txt、md、csv、json、html</strong>
+                <input id="importFile" type="file" accept=".docx,.xlsx,.xls,.txt,.md,.csv,.json,.html,.htm">
+                <span>选择文件</span>
+                <strong id="importFileName">支持 Word、Excel、txt、md、csv、json、html</strong>
               </label>
               <textarea id="importRequirement" rows="3" placeholder="你的总结要求：例如总结项目进展、风险、待办、下周计划"></textarea>
-              <textarea id="importText" rows="12" placeholder="也可以直接粘贴会议纪要、方案草稿、周报内容"></textarea>
+              <textarea id="importText" rows="12" placeholder="导入 Word / Excel 后会自动提取内容；也可以直接粘贴会议纪要、方案草稿、周报内容"></textarea>
               <div class="form-grid">
                 <select id="importProject"></select>
                 <select id="importPriority"></select>
@@ -549,6 +549,8 @@
     </form>
   </dialog>
 
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
