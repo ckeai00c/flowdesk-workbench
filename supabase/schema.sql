@@ -216,6 +216,21 @@ as $$
   );
 $$;
 
+drop policy if exists "members can read workspaces" on public.workspaces;
+drop policy if exists "owners can create workspaces" on public.workspaces;
+drop policy if exists "members can read workspace members" on public.workspace_members;
+drop policy if exists "owners and admins can manage workspace members" on public.workspace_members;
+drop policy if exists "members can manage people" on public.people;
+drop policy if exists "members can manage projects" on public.projects;
+drop policy if exists "members can manage tasks" on public.tasks;
+drop policy if exists "members can manage plans" on public.plans;
+drop policy if exists "members can manage resources" on public.resources;
+drop policy if exists "members can manage links" on public.links;
+drop policy if exists "members can manage inbox" on public.inbox_items;
+drop policy if exists "members can manage daily starts" on public.daily_starts;
+drop policy if exists "members can manage reviews" on public.reviews;
+drop policy if exists "members can manage weekly reviews" on public.weekly_reviews;
+
 create policy "members can read workspaces"
 on public.workspaces for select
 using (public.is_workspace_member(id));
