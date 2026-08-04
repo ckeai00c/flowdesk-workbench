@@ -83,7 +83,7 @@ https://YOUR_NAME.github.io/flowdesk-workbench/
 
 ## Supabase 说明
 
-当前网页还没有接 Supabase。你可以先创建 Supabase 项目，并运行 `supabase/schema.sql` 建表。下一步需要把 `localStorage` 数据层替换成 Supabase API，才能实现多人共享、登录和权限。
+当前网页已支持轻量云同步：本地仍会立刻保存，同时在配置 Supabase 后，会把整份工作台数据作为快照同步到云端。正式多人账号、精细权限和成员邀请可以后续继续升级。
 
 ### Supabase 操作步骤
 
@@ -112,6 +112,32 @@ https://YOUR_NAME.github.io/flowdesk-workbench/
     - `daily_starts`
     - `reviews`
     - `weekly_reviews`
+    - `flowdesk_cloud_states`
+
+### 本地配置 Supabase
+
+1. 在 VSCode 打开 `config.local.js`。
+2. 填入你自己的 `Project URL` 和 `anon public key` / `publishable key`。
+3. 再增加一个只有你知道的 `syncKey`。同一套工作台在不同设备上要使用同一个 `syncKey`。
+
+示例：
+
+```js
+window.FLOWDESK_SUPABASE_CONFIG = {
+  url: "https://xxxx.supabase.co",
+  anonKey: "你的 anon public key 或 publishable key",
+  syncKey: "自己设置一个不容易猜到的同步口令"
+};
+```
+
+不要把 `service_role` / `secret key` 放进 `config.local.js`。
+
+### 怎么同步
+
+- 平时修改任务、项目、日历后，网页会先本地保存，再自动同步云端。
+- 左下角会显示保存状态。
+- `数据` 菜单里可以手动点击 `同步云端`。
+- 换设备时，填好同样的 Supabase 配置和 `syncKey` 后，可以在 `数据` 菜单里点击 `拉取云端`。
 
 ### Supabase API 信息在哪里
 

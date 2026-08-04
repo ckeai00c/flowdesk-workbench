@@ -138,6 +138,12 @@ create table if not exists public.weekly_reviews (
   primary key (workspace_id, week_key)
 );
 
+create table if not exists public.flowdesk_cloud_states (
+  sync_key_hash text primary key,
+  payload jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+
 alter table public.workspaces enable row level security;
 alter table public.workspace_members enable row level security;
 alter table public.people enable row level security;
@@ -150,6 +156,51 @@ alter table public.inbox_items enable row level security;
 alter table public.daily_starts enable row level security;
 alter table public.reviews enable row level security;
 alter table public.weekly_reviews enable row level security;
+alter table public.flowdesk_cloud_states enable row level security;
+
+create or replace function public.get_flowdesk_state(p_sync_key text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare
+  key_hash text;
+  result jsonb;
+begin
+  key_hash := encode(digest(p_sync_key, 'sha256'), 'hex');
+  select payload into result
+  from public.flowdesk_cloud_states
+  where sync_key_hash = key_hash;
+
+  return result;
+end;
+$$;
+
+create or replace function public.save_flowdesk_state(p_sync_key text, p_payload jsonb)
+returns timestamptz
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare
+  key_hash text;
+  saved_at timestamptz;
+begin
+  key_hash := encode(digest(p_sync_key, 'sha256'), 'hex');
+  saved_at := now();
+
+  insert into public.flowdesk_cloud_states (sync_key_hash, payload, updated_at)
+  values (key_hash, p_payload, saved_at)
+  on conflict (sync_key_hash)
+  do update set payload = excluded.payload, updated_at = excluded.updated_at;
+
+  return saved_at;
+end;
+$$;
+
+grant execute on function public.get_flowdesk_state(text) to anon, authenticated;
+grant execute on function public.save_flowdesk_state(text, jsonb) to anon, authenticated;
 
 create or replace function public.is_workspace_member(target_workspace_id uuid)
 returns boolean

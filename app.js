@@ -1,5 +1,10 @@
 const STORAGE_KEY = "flowdesk.v5";
 const SUPABASE_CONFIG = window.FLOWDESK_SUPABASE_CONFIG || null;
+const SUPABASE_PLACEHOLDERS = new Set([
+  "PASTE_YOUR_SUPABASE_PROJECT_URL_HERE",
+  "PASTE_YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY_HERE",
+  "CHANGE_THIS_TO_A_PRIVATE_SYNC_PASSWORD"
+]);
 
 const STATUS = [
   { id: "todo", label: "待处理" },
@@ -196,13 +201,18 @@ let focusSeconds = 25 * 60;
 let focusTimerId = null;
 let taskProgressDraftImages = [];
 let taskNoteDraftImages = [];
+let cloudClient = null;
+let cloudSyncReady = false;
+let cloudSyncTimer = null;
+let applyingCloudState = false;
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => Array.from(document.querySelectorAll(selector));
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
   initStatic();
   bindEvents();
+  await initCloudSync();
   renderAll();
 });
 
@@ -259,6 +269,8 @@ function bindEvents() {
   $("#captureTaskBtn").addEventListener("click", captureTask);
   $("#saveReviewBtn").addEventListener("click", saveReview);
   $("#saveWeekBtn").addEventListener("click", saveWeek);
+  $("#pullCloudBtn").addEventListener("click", pullCloudState);
+  $("#pushCloudBtn").addEventListener("click", () => pushCloudState(true));
   $("#exportBtn").addEventListener("click", exportData);
   $("#resetDemoBtn").addEventListener("click", resetDemo);
   $("#prevMonthBtn").addEventListener("click", () => shiftMonth(-1));
@@ -3622,6 +3634,7 @@ function projectSort(a, b) {
 function normalizeState(input) {
   const base = structuredClone(sampleState);
   const merged = { ...base, ...input };
+  merged.meta = { updatedAt: "", cloudUpdatedAt: "", ...(input.meta || {}) };
   merged.ui = { ...base.ui, focusTaskId: "", ...(input.ui || {}) };
   merged.people = (merged.people || base.people).map((person) => ({ note: "", ...person }));
   merged.projects = (merged.projects || []).map((project) => ({
@@ -3711,13 +3724,111 @@ function loadState() {
 }
 
 function persist() {
+  if (!applyingCloudState) {
+    state.meta = { ...(state.meta || {}), updatedAt: new Date().toISOString() };
+  }
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  const saved = $("#savedState");
-  if (saved) saved.textContent = "已同步";
+  setSyncStatus(cloudSyncReady ? "本地已保存" : "本地保存");
+  scheduleCloudSave();
 }
 
 function persistAndRender() {
   persist();
+  renderAll();
+}
+
+function hasSupabaseConfig() {
+  if (!SUPABASE_CONFIG) return false;
+  const values = [SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey, SUPABASE_CONFIG.syncKey];
+  return values.every((value) => value && !SUPABASE_PLACEHOLDERS.has(value));
+}
+
+function setSyncStatus(text, isError = false) {
+  const saved = $("#savedState");
+  if (!saved) return;
+  saved.textContent = text;
+  saved.classList.toggle("is-error", isError);
+}
+
+async function initCloudSync() {
+  if (!hasSupabaseConfig()) {
+    setSyncStatus("本地保存");
+    return;
+  }
+  if (!window.supabase?.createClient) {
+    setSyncStatus("云组件未加载", true);
+    return;
+  }
+  setSyncStatus("云端连接中");
+  cloudClient = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
+  cloudSyncReady = true;
+  await pullCloudState({ silent: true });
+}
+
+function scheduleCloudSave() {
+  if (!cloudSyncReady || applyingCloudState) return;
+  window.clearTimeout(cloudSyncTimer);
+  cloudSyncTimer = window.setTimeout(() => pushCloudState(false), 900);
+}
+
+async function pushCloudState(showToast = false) {
+  if (!cloudSyncReady || !cloudClient) {
+    if (showToast) window.alert("还没有配置 Supabase，先在 config.local.js 里填 URL、anon key 和 syncKey。");
+    return;
+  }
+  setSyncStatus("云端同步中");
+  const { error } = await cloudClient.rpc("save_flowdesk_state", {
+    p_sync_key: SUPABASE_CONFIG.syncKey,
+    p_payload: state
+  });
+  if (error) {
+    setSyncStatus("云同步失败", true);
+    if (showToast) window.alert(`云同步失败：${error.message}`);
+    return;
+  }
+  state.meta = { ...(state.meta || {}), cloudUpdatedAt: new Date().toISOString() };
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  setSyncStatus("云端已同步");
+  if (showToast) window.alert("已经同步到云端。");
+}
+
+async function pullCloudState(options = {}) {
+  const silent = Boolean(options.silent);
+  if (!cloudSyncReady || !cloudClient) {
+    if (!silent) window.alert("还没有配置 Supabase，先在 config.local.js 里填 URL、anon key 和 syncKey。");
+    return;
+  }
+  setSyncStatus("拉取云端中");
+  const { data, error } = await cloudClient.rpc("get_flowdesk_state", {
+    p_sync_key: SUPABASE_CONFIG.syncKey
+  });
+  if (error) {
+    setSyncStatus("云同步失败", true);
+    if (!silent) window.alert(`拉取云端失败：${error.message}`);
+    return;
+  }
+  if (!data) {
+    setSyncStatus("首次云同步");
+    await pushCloudState(false);
+    return;
+  }
+  if (silent) {
+    const localTime = Date.parse(state.meta?.updatedAt || "");
+    const cloudTime = Date.parse(data.meta?.updatedAt || "");
+    if (localTime && (!cloudTime || localTime > cloudTime)) {
+      await pushCloudState(false);
+      return;
+    }
+  }
+  if (!silent && !window.confirm("这会用云端数据覆盖当前浏览器里的本地数据。继续吗？")) {
+    setSyncStatus("本地已保存");
+    return;
+  }
+  applyingCloudState = true;
+  state = normalizeState(data);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  applyingCloudState = false;
+  setSyncStatus("云端已同步");
   renderAll();
 }
 
