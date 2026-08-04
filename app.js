@@ -1,4 +1,5 @@
 const STORAGE_KEY = "flowdesk.v5";
+const SUPABASE_CONFIG = window.FLOWDESK_SUPABASE_CONFIG || null;
 
 const STATUS = [
   { id: "todo", label: "待处理" },
