@@ -52,6 +52,7 @@
           <details class="menu">
             <summary>数据</summary>
             <div class="menu-popover">
+              <button id="openCloudConfigBtn" type="button">云同步设置</button>
               <button id="pullCloudBtn" type="button">拉取云端</button>
               <button id="pushCloudBtn" type="button">同步云端</button>
               <button id="exportBtn" type="button">导出数据</button>
@@ -604,6 +605,28 @@
         <span></span>
         <button class="secondary-button" data-close-dialog="templateDialog" type="button">取消</button>
         <button class="primary-button" value="default" type="submit">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="cloudConfigDialog">
+    <form method="dialog" class="dialog-card" id="cloudConfigForm">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">Cloud Sync</p>
+          <h2>云同步设置</h2>
+        </div>
+        <button class="icon-button" data-close-dialog="cloudConfigDialog" type="button" aria-label="关闭">×</button>
+      </div>
+      <label>Supabase Project URL<input id="cloudUrl" placeholder="https://xxxx.supabase.co"></label>
+      <label>anon public key / publishable key<textarea id="cloudAnonKey" rows="3" placeholder="粘贴 Supabase 里的 anon public key 或 publishable key"></textarea></label>
+      <label>同步口令<input id="cloudSyncKey" placeholder="同一套工作台在不同设备上使用同一个口令"></label>
+      <p class="form-hint">这些配置只保存在当前浏览器，不会提交到 GitHub。不要填写 service_role 或 secret key。</p>
+      <div class="dialog-actions">
+        <button class="danger-button" id="clearCloudConfigBtn" type="button">清除配置</button>
+        <span></span>
+        <button class="secondary-button" data-close-dialog="cloudConfigDialog" type="button">取消</button>
+        <button class="primary-button" value="default" type="submit">保存并连接</button>
       </div>
     </form>
   </dialog>

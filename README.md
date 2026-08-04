@@ -85,6 +85,22 @@ https://YOUR_NAME.github.io/flowdesk-workbench/
 
 当前网页已支持轻量云同步：本地仍会立刻保存，同时在配置 Supabase 后，会把整份工作台数据作为快照同步到云端。正式多人账号、精细权限和成员邀请可以后续继续升级。
 
+### 部署版怎么配置云同步
+
+GitHub Pages 上线后，不要把 `config.local.js` 上传到 GitHub。线上网页第一次打开时这样做：
+
+1. 打开部署后的工作台网页。
+2. 点击右上角 `数据`。
+3. 点击 `云同步设置`。
+4. 粘贴：
+   - `Supabase Project URL`
+   - `anon public key` / `publishable key`
+   - 你自己设置的 `同步口令`
+5. 点击 `保存并连接`。
+6. 如果这是第一台设备，点击 `同步云端`；如果是新设备，点击 `拉取云端`。
+
+这些配置只保存在当前浏览器，不会提交到 GitHub。其他电脑或手机想同步同一个工作台，就在网页里填写同一组三项配置。
+
 ### Supabase 操作步骤
 
 1. 打开 Supabase 官网并登录。
@@ -114,11 +130,9 @@ https://YOUR_NAME.github.io/flowdesk-workbench/
     - `weekly_reviews`
     - `flowdesk_cloud_states`
 
-### 本地配置 Supabase
+### 本地开发配置 Supabase
 
-1. 在 VSCode 打开 `config.local.js`。
-2. 填入你自己的 `Project URL` 和 `anon public key` / `publishable key`。
-3. 再增加一个只有你知道的 `syncKey`。同一套工作台在不同设备上要使用同一个 `syncKey`。
+如果你只是在本机预览，也可以在 VSCode 打开 `config.local.js`，填入你自己的 `Project URL`、`anon public key` / `publishable key` 和 `syncKey`。
 
 示例：
 
@@ -130,12 +144,13 @@ window.FLOWDESK_SUPABASE_CONFIG = {
 };
 ```
 
-不要把 `service_role` / `secret key` 放进 `config.local.js`。
+不要把 `service_role` / `secret key` 放进 `config.local.js`，也不要粘到网页的云同步设置里。
 
 ### 怎么同步
 
 - 平时修改任务、项目、日历后，网页会先本地保存，再自动同步云端。
 - 左下角会显示保存状态。
+- `数据` 菜单里可以点击 `云同步设置` 修改当前设备的 Supabase 配置。
 - `数据` 菜单里可以手动点击 `同步云端`。
 - 换设备时，填好同样的 Supabase 配置和 `syncKey` 后，可以在 `数据` 菜单里点击 `拉取云端`。
 
