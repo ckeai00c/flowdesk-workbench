@@ -22,18 +22,16 @@
         <button class="nav-item active" data-view="today" type="button"><span>⌂</span> 今日</button>
         <button class="nav-item" data-view="inbox" type="button"><span>◌</span> 收件箱</button>
         <button class="nav-item" data-view="tasks" type="button"><span>□</span> 任务</button>
-        <button class="nav-item" data-view="focus" type="button"><span>◎</span> 专注</button>
+        <button class="nav-item" data-view="focus" type="button"><span>↔</span> 时间线</button>
         <button class="nav-item" data-view="calendar" type="button"><span>◷</span> 日历</button>
-        <button class="nav-item" data-view="week" type="button"><span>▥</span> 周节奏</button>
         <span class="nav-group-label">管理资产</span>
         <button class="nav-item" data-view="projects" type="button"><span>▣</span> 项目</button>
         <button class="nav-item" data-view="library" type="button"><span>▤</span> 资料库</button>
         <button class="nav-item" data-view="links" type="button"><span>↗</span> 网站</button>
-        <button class="nav-item" data-view="people" type="button"><span>♙</span> 人员</button>
         <span class="nav-group-label">工具</span>
         <button class="nav-item" data-view="import" type="button"><span>↥</span> 导入</button>
         <button class="nav-item" data-view="templates" type="button"><span>▧</span> 模板</button>
-        <button class="nav-item" data-view="review" type="button"><span>✎</span> 复盘</button>
+        <button class="nav-item" data-view="review" type="button"><span>✎</span> 复盘记录</button>
       </nav>
 
       <div class="sidebar-foot">
@@ -66,7 +64,10 @@
           <div class="daily-start-grid">
             <textarea id="startMust" rows="3" placeholder="今天必须完成什么？"></textarea>
             <textarea id="startHard" rows="3" placeholder="今天最容易拖延的是什么？"></textarea>
-            <textarea id="startWaiting" rows="3" placeholder="今天有哪些会议或等待反馈？"></textarea>
+            <textarea id="startWaiting" rows="3" placeholder="今天有哪些会议或待对方反馈？"></textarea>
+          </div>
+          <div class="daily-start-actions">
+            <span>根据输入自动筛出今天最值得先推进的 3 件事</span>
             <button class="primary-button" id="saveDailyStartBtn" type="button">生成今日队列</button>
           </div>
         </details>
@@ -123,7 +124,7 @@
             <div id="todayProjects"></div>
           </details>
           <details class="fold-card">
-            <summary>等待反馈 <span id="waitingFoldCount"></span></summary>
+            <summary>待对方反馈 <span id="waitingFoldCount"></span></summary>
             <div id="waitingList"></div>
           </details>
           <details class="fold-card">
@@ -172,39 +173,58 @@
             <select id="inlineTaskCategory"></select>
             <button class="secondary-button" id="inlineTaskBtn" type="button">加入任务池</button>
           </div>
+          <div class="bulk-bar">
+            <span id="taskBulkHint">按项目收纳显示，完成和归档会自动折叠。</span>
+            <details class="bulk-action-menu">
+              <summary id="taskBulkSummary">编辑任务</summary>
+              <div>
+                <select id="bulkScopeSelect" aria-label="批量处理范围"></select>
+                <button class="mini-button" id="archiveScopeTasksBtn" type="button">归档此类</button>
+                <button class="danger-button" id="deleteScopeTasksBtn" type="button">删除此类</button>
+                <button class="mini-button" id="toggleTaskBatchBtn" type="button">进入批量选择</button>
+                <button class="mini-button" id="selectVisibleTasksBtn" type="button">全选当前</button>
+                <button class="mini-button" id="archiveOverdueBtn" type="button">归档过期</button>
+                <button class="mini-button" id="archiveSelectedTasksBtn" type="button">归档选中</button>
+                <button class="danger-button" id="deleteSelectedTasksBtn" type="button">删除选中</button>
+              </div>
+            </details>
+          </div>
           <div class="tag-tabs" id="taskFilters"></div>
           <div class="priority-board" id="taskPriorityBoard"></div>
         </section>
       </section>
 
-      <section class="view" id="focusView" data-title="专注">
-        <div class="focus-layout">
-          <section class="panel focus-room">
+      <section class="view" id="focusView" data-title="时间线">
+        <div class="schedule-layout">
+          <section class="panel schedule-panel">
             <div class="section-head">
               <div>
-                <p class="eyebrow">Focus Mode</p>
-                <h2>专注执行</h2>
+                <p class="eyebrow">Timeline</p>
+                <h2>任务排期</h2>
               </div>
-              <select id="focusTaskSelect"></select>
-            </div>
-            <div id="focusTaskCard"></div>
-            <div class="focus-timer">
-              <strong id="focusTimer">25:00</strong>
-              <div class="split-actions">
-                <button class="primary-button" id="startFocusBtn" type="button">开始</button>
-                <button class="secondary-button" id="pauseFocusBtn" type="button">暂停</button>
-                <button class="secondary-button" id="resetFocusBtn" type="button">重置</button>
+              <div class="seg-actions">
+                <select id="timelineRange">
+                  <option value="7">近 7 天</option>
+                  <option value="14" selected>近 14 天</option>
+                  <option value="30">近 30 天</option>
+                </select>
+                <select id="timelineGroup">
+                  <option value="project">按项目</option>
+                  <option value="owner">按负责人</option>
+                  <option value="category">按分类</option>
+                </select>
               </div>
             </div>
+            <div class="schedule-board" id="scheduleBoard"></div>
           </section>
           <section class="panel">
             <div class="section-head">
               <div>
-                <p class="eyebrow">Context</p>
-                <h2>相关资料</h2>
+                <p class="eyebrow">Overview</p>
+                <h2>排期概览</h2>
               </div>
             </div>
-            <div class="resource-grid" id="focusResources"></div>
+            <div class="compact-list" id="scheduleSummary"></div>
           </section>
         </div>
       </section>
@@ -251,33 +271,6 @@
         </div>
       </section>
 
-      <section class="view" id="weekView" data-title="周节奏">
-        <div class="review-layout">
-          <section class="panel">
-            <div class="section-head">
-              <div>
-                <p class="eyebrow">Weekly Rhythm</p>
-                <h2 id="weekTitle">本周计划 / 复盘</h2>
-              </div>
-              <button class="primary-button" id="saveWeekBtn" type="button">保存周节奏</button>
-            </div>
-            <textarea id="weekFocus" rows="4" placeholder="本周 3 个重点"></textarea>
-            <textarea id="weekDone" rows="4" placeholder="本周推进了什么"></textarea>
-            <textarea id="weekBlocked" rows="4" placeholder="哪些事情反复延期或卡住"></textarea>
-            <textarea id="weekNext" rows="4" placeholder="下周需要提前安排什么"></textarea>
-          </section>
-          <section class="panel">
-            <div class="section-head">
-              <div>
-                <p class="eyebrow">Signals</p>
-                <h2>本周信号</h2>
-              </div>
-            </div>
-            <div class="compact-list" id="weekSignals"></div>
-          </section>
-        </div>
-      </section>
-
       <section class="view" id="libraryView" data-title="资料库">
         <section class="panel">
           <div class="section-head">
@@ -288,17 +281,18 @@
           </div>
           <div class="library-layout">
             <div class="resource-form">
-              <label class="file-drop">
-                <input id="libraryFile" type="file">
-                <span>选择文件</span>
-                <strong id="libraryFileName">保存文件名称、分类和文本预览</strong>
-              </label>
-              <input id="resourceTitle" placeholder="资料名称">
+              <div class="link-intake-card">
+                <strong>保存重要文件入口</strong>
+                <span>这里不保存文件本身，只保存飞书、企业微信文档、云盘、表格或网页链接，方便按项目和任务快速找回。</span>
+              </div>
+              <input id="resourceTitle" placeholder="入口名称，例如：语料包排期表">
+              <input id="resourceUrl" placeholder="重要文件链接，例如飞书 / 企业微信 / 云盘 / Google Docs">
               <select id="resourceCategory"></select>
               <select id="resourceProject"></select>
               <select id="resourceTask"></select>
               <textarea id="resourceNote" rows="4" placeholder="用途、查找关键词、注意事项"></textarea>
-              <button class="primary-button" id="saveResourceBtn" type="button">存入资料库</button>
+              <p class="storage-note">建议把资料库当成“重要文件入口”：保存链接、关联项目和说明，不占用大文件存储。</p>
+              <button class="primary-button" id="saveResourceBtn" type="button">保存入口</button>
             </div>
             <div class="resource-grid" id="resourceGrid"></div>
           </div>
@@ -310,9 +304,11 @@
           <div class="section-head">
             <div>
               <p class="eyebrow">Templates</p>
-              <h2>常用工作模板</h2>
+              <h2>文档 / 表格模板</h2>
             </div>
+            <button class="primary-button" id="addTemplateBtn" type="button">添加模板</button>
           </div>
+          <div class="tag-tabs" id="templateFilters"></div>
           <div class="template-grid" id="templateGrid"></div>
         </section>
       </section>
@@ -326,29 +322,7 @@
             </div>
             <button class="primary-button" id="addLinkBtn" type="button">添加网站</button>
           </div>
-          <div class="link-grid" id="linkGrid"></div>
-        </section>
-      </section>
-
-      <section class="view" id="peopleView" data-title="人员">
-        <section class="panel">
-          <div class="section-head">
-            <div>
-              <p class="eyebrow">My Feedback</p>
-              <h2>待我反馈</h2>
-            </div>
-          </div>
-          <div class="compact-list" id="feedbackList"></div>
-        </section>
-        <section class="panel">
-          <div class="section-head">
-            <div>
-              <p class="eyebrow">People</p>
-              <h2>实习生与协作人员</h2>
-            </div>
-            <button class="primary-button" id="addPersonBtn" type="button">添加人员</button>
-          </div>
-          <div class="people-grid" id="peopleGrid"></div>
+          <div class="link-board" id="linkGrid"></div>
         </section>
       </section>
 
@@ -363,16 +337,18 @@
           </div>
           <div class="import-layout">
             <div class="import-source">
-              <label class="file-drop">
-                <input id="importFile" type="file" accept=".docx,.xlsx,.xls,.txt,.md,.csv,.json,.html,.htm">
-                <span>选择文件</span>
-                <strong id="importFileName">支持 Word、Excel、txt、md、csv、json、html</strong>
+              <label class="file-drop" id="importDropZone">
+                <input id="importFile" type="file" accept=".docx,.xlsx,.xls,.txt,.md,.csv,.json,.html,.htm,.png,.jpg,.jpeg,.webp">
+                <span>选择或拖入文件</span>
+                <strong id="importFileName">把 Word、Excel、日程截图、txt、md、csv、json、html 拖到这里</strong>
               </label>
               <textarea id="importRequirement" rows="3" placeholder="你的总结要求：例如总结项目进展、风险、待办、下周计划"></textarea>
               <textarea id="importText" rows="12" placeholder="导入 Word / Excel 后会自动提取内容；也可以直接粘贴会议纪要、方案草稿、周报内容"></textarea>
               <div class="form-grid">
-                <select id="importProject"></select>
-                <select id="importPriority"></select>
+                <label>归入项目<select id="importProject"></select></label>
+                <label>默认优先级<select id="importPriority"></select></label>
+                <label>统一开始日期<input id="importStartDate" type="date"></label>
+                <label>统一截止日期<input id="importDueDate" type="date"></label>
               </div>
               <button class="primary-button" id="analyzeImportBtn" type="button">生成总结</button>
             </div>
@@ -391,6 +367,31 @@
       </section>
 
       <section class="view" id="reviewView" data-title="复盘">
+        <div class="review-layout">
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Weekly Review</p>
+                <h2 id="weekTitle">本周计划 / 复盘</h2>
+              </div>
+              <button class="primary-button" id="saveWeekBtn" type="button">保存周复盘</button>
+            </div>
+            <textarea id="weekFocus" rows="4" placeholder="本周 3 个重点"></textarea>
+            <textarea id="weekDone" rows="4" placeholder="本周推进了什么"></textarea>
+            <textarea id="weekBlocked" rows="4" placeholder="哪些事情反复延期或卡住"></textarea>
+            <textarea id="weekNext" rows="4" placeholder="下周需要提前安排什么"></textarea>
+          </section>
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Signals</p>
+                <h2>自动数据复盘</h2>
+              </div>
+            </div>
+            <div id="weekAutoReview"></div>
+            <div class="compact-list" id="weekSignals"></div>
+          </section>
+        </div>
         <div class="review-layout">
           <section class="panel">
             <div class="section-head">
@@ -429,20 +430,59 @@
       </div>
       <input type="hidden" id="taskId">
       <label>任务标题<input id="taskTitle" required maxlength="90" placeholder="先写清楚要做什么"></label>
+      <section class="form-section">
+        <h3>基础信息</h3>
       <div class="form-grid">
         <label>分类<select id="taskCategory"></select></label>
-        <label>所属项目<select id="taskProject"></select></label>
+        <div class="field-with-action">
+          <label>所属项目<select id="taskProject"></select></label>
+          <button class="mini-button" id="quickCreateProjectBtn" type="button">新建项目</button>
+        </div>
         <label>优先级<select id="taskPriority"></select></label>
-        <label>负责人<select id="taskOwner"></select></label>
+        <div class="field-block"><span>负责人</span><input id="taskOwner" type="hidden"><div class="owner-picker" id="taskOwnerPicker"></div></div>
+        <label>状态<select id="taskStatus"></select></label>
       </div>
+      </section>
+      <section class="form-section">
+        <h3>时间安排</h3>
+      <div class="form-grid time-form-grid">
+        <label>开始日期<input id="taskStartDate" type="date"></label>
+        <label>截止日期<input id="taskDue" type="date"></label>
+        <label>开始时间<select id="taskStartTime"></select></label>
+        <label>结束时间<select id="taskEndTime"></select></label>
+        <label>重复<select id="taskRepeat"></select></label>
+      </div>
+      </section>
       <details class="form-more">
         <summary>补充细节</summary>
-        <div class="form-grid">
-          <label>状态<select id="taskStatus"></select></label>
-          <label>截止日期<input id="taskDue" type="date"></label>
-        </div>
         <label>下一步动作<input id="taskNext" maxlength="120" placeholder="例如：先整理资料，再发给对方确认"></label>
-        <label>备注<textarea id="taskNote" rows="4"></textarea></label>
+        <div class="tag-manager">
+          <div>
+            <label>标签库<select id="taskTagSelect"></select></label>
+            <p class="field-hint">标签库是可复用选项；加入后才会成为当前任务的标签。</p>
+          </div>
+          <div class="split-actions tag-actions">
+            <button class="mini-button" id="addTaskTagToTaskBtn" type="button">加入当前任务</button>
+            <button class="mini-button" id="createTaskTagBtn" type="button">新建标签</button>
+            <button class="danger-button mini-danger" id="deleteTaskTagBtn" type="button">删除库中标签</button>
+          </div>
+          <p class="field-hint">当前任务标签</p>
+          <div class="tag-picker" id="taskSelectedTags"></div>
+          <input id="taskTags" type="hidden">
+        </div>
+        <label>新增进度记录<textarea id="taskProgressLog" rows="3" placeholder="例如：8/3 和 XX 沟通过，需确认资源范围"></textarea></label>
+        <div class="paste-zone" id="taskProgressImageZone" tabindex="0">
+          <strong>进度图片</strong>
+          <span>点这里后直接粘贴截图，保存时会进入本条进度记录</span>
+          <div class="image-strip" id="taskProgressImages"></div>
+        </div>
+        <div class="progress-history" id="taskProgressHistory"></div>
+        <label>长期备注<textarea id="taskNote" rows="3" placeholder="固定背景、注意事项、长期说明"></textarea></label>
+        <div class="paste-zone" id="taskNoteImageZone" tabindex="0">
+          <strong>备注图片</strong>
+          <span>点这里后直接粘贴截图，会随长期备注一起保存</span>
+          <div class="image-strip" id="taskNoteImages"></div>
+        </div>
       </details>
       <div class="dialog-actions">
         <button class="danger-button" id="deleteTaskBtn" type="button">删除</button>
@@ -467,8 +507,10 @@
       <div class="form-grid">
         <label>项目分类<select id="projectCategory"></select></label>
         <label>状态<select id="projectStatus"></select></label>
-        <label>进度<input id="projectProgress" type="number" min="0" max="100" step="5"></label>
-        <label>负责人<select id="projectOwner"></select></label>
+        <label>进度（无任务时手填）<input id="projectProgress" type="number" min="0" max="100" step="5"></label>
+        <div class="field-block"><span>负责人</span><input id="projectOwner" type="hidden"><div class="owner-picker" id="projectOwnerPicker"></div></div>
+        <label>开始日期<input id="projectStartDate" type="date"></label>
+        <label>结束日期<input id="projectEndDate" type="date"></label>
       </div>
       <label>项目目标<input id="projectGoal" maxlength="140"></label>
       <label>下一步<input id="projectNext" maxlength="140"></label>
@@ -518,7 +560,12 @@
       <input type="hidden" id="linkId">
       <label>名称<input id="linkName" required maxlength="50"></label>
       <label>网址<input id="linkUrl" required placeholder="https://"></label>
-      <label>分类<input id="linkCategory" maxlength="30" placeholder="例如：办公、数据、学习"></label>
+      <label>图标<input id="linkIcon" maxlength="2" placeholder="自动生成，也可以填 1-2 个字"></label>
+      <label>分类<select id="linkCategory"></select></label>
+      <div class="split-actions">
+        <button class="mini-button" id="addLinkCategoryBtn" type="button">新增分类</button>
+        <button class="mini-button" id="deleteLinkCategoryBtn" type="button">删除当前分类</button>
+      </div>
       <div class="dialog-actions compact">
         <button class="secondary-button" data-close-dialog="linkDialog" type="button">取消</button>
         <button class="primary-button" value="default" type="submit">保存</button>
@@ -526,31 +573,48 @@
     </form>
   </dialog>
 
-  <dialog id="personDialog">
-    <form method="dialog" class="dialog-card" id="personForm">
+  <dialog id="templateDialog">
+    <form method="dialog" class="dialog-card" id="templateForm">
       <div class="dialog-head">
         <div>
-          <p class="eyebrow">People</p>
-          <h2>添加人员</h2>
+          <p class="eyebrow">Template</p>
+          <h2 id="templateDialogTitle">添加模板</h2>
         </div>
-        <button class="icon-button" data-close-dialog="personDialog" type="button" aria-label="关闭">×</button>
+        <button class="icon-button" data-close-dialog="templateDialog" type="button" aria-label="关闭">×</button>
       </div>
-      <input type="hidden" id="personId">
+      <input type="hidden" id="templateId">
+      <label>模板名称<input id="templateTitle" required maxlength="70" placeholder="例如：语料包验收表"></label>
       <div class="form-grid">
-        <label>姓名<input id="personName" required maxlength="40"></label>
-        <label>角色<input id="personRole" maxlength="40" placeholder="实习生 / 同事 / 外部协作"></label>
+        <label>格式<select id="templateFormat">
+          <option value="Word">Word</option>
+          <option value="Excel">Excel</option>
+          <option value="Markdown">Markdown</option>
+          <option value="Other">其他</option>
+        </select></label>
+        <label>分类<select id="templateCategory"></select></label>
       </div>
-      <label>负责方向<input id="personScope" maxlength="100"></label>
-      <label>备注<textarea id="personNote" rows="3"></textarea></label>
-      <div class="dialog-actions compact">
-        <button class="secondary-button" data-close-dialog="personDialog" type="button">取消</button>
+      <label>用途说明<input id="templateDesc" maxlength="160" placeholder="这个模板适合什么场景"></label>
+      <label>模块清单<textarea id="templateSections" rows="4" placeholder="每行一个模块，例如：目标&#10;行动项&#10;风险"></textarea></label>
+      <label>模板内容<textarea id="templateContent" rows="8" placeholder="可以放 Word 大纲、Excel 列结构、检查清单等"></textarea></label>
+      <div class="dialog-actions">
+        <button class="danger-button" id="deleteTemplateBtn" type="button">删除</button>
+        <span></span>
+        <button class="secondary-button" data-close-dialog="templateDialog" type="button">取消</button>
         <button class="primary-button" value="default" type="submit">保存</button>
       </div>
     </form>
   </dialog>
 
+  <dialog id="imagePreviewDialog" class="image-preview-dialog">
+    <div class="image-preview-card">
+      <button class="icon-button" data-close-dialog="imagePreviewDialog" type="button" aria-label="关闭">×</button>
+      <img id="imagePreview" alt="图片预览">
+    </div>
+  </dialog>
+
   <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

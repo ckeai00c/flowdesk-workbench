@@ -1,0 +1,714 @@
+{
+  "sourceFile": "/Users/chenying/Desktop/workspace/工作时间线管理.xlsx",
+  "sheet": "Sheet1",
+  "topic": "日语",
+  "generatedAt": "2026-08-03 10:04:04",
+  "projects": [
+    {
+      "name": "715课程走查维护/报错管理",
+      "status": "doing",
+      "owners": [
+        "实习生"
+      ],
+      "items": [
+        "走查维护/报错管理"
+      ],
+      "notes": [
+        "715课程走查维护/报错管理\nddl：831\n\n报错管理：机动处理，有报错就会及时修改走查发布\n\n讲一句，多测黑盒。（每周带着信息汇报）"
+      ]
+    },
+    {
+      "name": "level跳级测试题制作&量产",
+      "status": "todo",
+      "owners": [
+        "陈颖",
+        "陈颖,实习生"
+      ],
+      "items": [
+        "9套level跳级测试题（知识点选取表+组内对齐+黑盒）",
+        "QA/配课"
+      ],
+      "notes": [
+        "level跳级测试题制作&量产\nddl：930"
+      ]
+    },
+    {
+      "name": "个性化内容课表制作&量产",
+      "status": "doing",
+      "owners": [
+        "陈颖",
+        "陈颖,实习生"
+      ],
+      "items": [
+        "QA/配课",
+        "五个个性化包表3/表4"
+      ],
+      "notes": [
+        "个性化内容课表制作&量产\n英语ddl：730\n西法韩ddl：807\n日语ddl：814\n带🚩的为check point"
+      ]
+    },
+    {
+      "name": "动词变位课制作&量产",
+      "status": "paused",
+      "owners": [
+        "陈颖",
+        "陈颖,实习生"
+      ],
+      "items": [
+        "/"
+      ],
+      "notes": [
+        "动词变位课制作&量产\n（顺排）"
+      ]
+    },
+    {
+      "name": "四五十音迭代（待聊）",
+      "status": "todo",
+      "owners": [
+        "陈颖",
+        "陈颖,实习生"
+      ],
+      "items": [
+        "未命名事项"
+      ],
+      "notes": [
+        "四五十音迭代（待聊）"
+      ]
+    },
+    {
+      "name": "日韩法西B1大纲知识点脉络&能力出口（待聊）",
+      "status": "todo",
+      "owners": [
+        "陈颖"
+      ],
+      "items": [
+        "日语B1大纲知识点脉络",
+        "日语B1能力出口"
+      ],
+      "notes": [
+        "日韩法西B1大纲知识点脉络&能力出口（待聊）"
+      ]
+    },
+    {
+      "name": "知识卡片（仅主题词表&图片）",
+      "status": "doing",
+      "owners": [
+        "陈颖,实习生"
+      ],
+      "items": [
+        "10套知识卡片词表&图片"
+      ],
+      "notes": [
+        "知识卡片（仅主题词表&图片）\n第一批ddl：727下午4点\n第二三批：待聊"
+      ]
+    },
+    {
+      "name": "量产提效",
+      "status": "todo",
+      "owners": [
+        "陈颖"
+      ],
+      "items": [
+        "未命名事项"
+      ],
+      "notes": [
+        "量产提效"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "date": "2026-07-17",
+      "project": "715课程走查维护/报错管理",
+      "language": "日语",
+      "owner": "实习生",
+      "item": "走查维护/报错管理",
+      "status": "doing",
+      "priority": "P2",
+      "task": "A1 ，走查进度：2/35 / A2，走查进度： 1/32",
+      "sourceRow": 5,
+      "sourceColumn": 7
+    },
+    {
+      "date": "2026-07-17",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖",
+      "item": "五个个性化包表3/表4",
+      "status": "doing",
+      "priority": "P2",
+      "task": "和mrjj对齐#1",
+      "sourceRow": 14,
+      "sourceColumn": 7
+    },
+    {
+      "date": "2026-07-20",
+      "project": "知识卡片（仅主题词表&图片）",
+      "language": "日语",
+      "owner": "陈颖,实习生",
+      "item": "10套知识卡片词表&图片",
+      "status": "doing",
+      "priority": "P2",
+      "task": "提交，收反馈",
+      "sourceRow": 64,
+      "sourceColumn": 8
+    },
+    {
+      "date": "2026-07-22",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖",
+      "item": "五个个性化包表3/表4",
+      "status": "doing",
+      "priority": "P1",
+      "task": "定稿3个语料包内容（和mrjj异步共识#2）🚩",
+      "sourceRow": 14,
+      "sourceColumn": 10
+    },
+    {
+      "date": "2026-07-23",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖",
+      "item": "五个个性化包表3/表4",
+      "status": "doing",
+      "priority": "P2",
+      "task": "做表，产出物：语料包#1的上传表格",
+      "sourceRow": 14,
+      "sourceColumn": 11
+    },
+    {
+      "date": "2026-07-24",
+      "project": "715课程走查维护/报错管理",
+      "language": "日语",
+      "owner": "实习生",
+      "item": "走查维护/报错管理",
+      "status": "doing",
+      "priority": "P2",
+      "task": "A1 6/35 / A2 4/32",
+      "sourceRow": 5,
+      "sourceColumn": 12
+    },
+    {
+      "date": "2026-07-24",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖",
+      "item": "五个个性化包表3/表4",
+      "status": "doing",
+      "priority": "P2",
+      "task": "做表，产出物：语料包#1的上传表格",
+      "sourceRow": 14,
+      "sourceColumn": 12
+    },
+    {
+      "date": "2026-07-27",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖",
+      "item": "五个个性化包表3/表4",
+      "status": "doing",
+      "priority": "P1",
+      "task": "做表，产出物：语料包#1的上传表格，下班前提交王利生资源",
+      "sourceRow": 14,
+      "sourceColumn": 13
+    },
+    {
+      "date": "2026-07-27",
+      "project": "知识卡片（仅主题词表&图片）",
+      "language": "日语",
+      "owner": "陈颖,实习生",
+      "item": "10套知识卡片词表&图片",
+      "status": "doing",
+      "priority": "P1",
+      "task": "下午4点，定稿提交🚩",
+      "sourceRow": 64,
+      "sourceColumn": 13
+    },
+    {
+      "date": "2026-07-28",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖",
+      "item": "五个个性化包表3/表4",
+      "status": "doing",
+      "priority": "P2",
+      "task": "做表，产出物：语料包#2的上传表格",
+      "sourceRow": 14,
+      "sourceColumn": 14
+    },
+    {
+      "date": "2026-07-28",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖,实习生",
+      "item": "QA/配课",
+      "status": "todo",
+      "priority": "P2",
+      "task": "审校语料包#1音频、图片",
+      "sourceRow": 15,
+      "sourceColumn": 14
+    },
+    {
+      "date": "2026-07-29",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖",
+      "item": "五个个性化包表3/表4",
+      "status": "doing",
+      "priority": "P2",
+      "task": "做表，产出物：语料包#2的上传表格",
+      "sourceRow": 14,
+      "sourceColumn": 15
+    },
+    {
+      "date": "2026-07-29",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖,实习生",
+      "item": "QA/配课",
+      "status": "todo",
+      "priority": "P1",
+      "task": "审校语料包#1音频、图片 / 下班前提交王利上传🚩",
+      "sourceRow": 15,
+      "sourceColumn": 15
+    },
+    {
+      "date": "2026-07-30",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖",
+      "item": "五个个性化包表3/表4",
+      "status": "doing",
+      "priority": "P1",
+      "task": "做表，产出物：语料包#2的上传表格，下班前提交王利生资源",
+      "sourceRow": 14,
+      "sourceColumn": 16
+    },
+    {
+      "date": "2026-07-30",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖,实习生",
+      "item": "QA/配课",
+      "status": "todo",
+      "priority": "P2",
+      "task": "语料包#1组课",
+      "sourceRow": 15,
+      "sourceColumn": 16
+    },
+    {
+      "date": "2026-07-31",
+      "project": "715课程走查维护/报错管理",
+      "language": "日语",
+      "owner": "实习生",
+      "item": "走查维护/报错管理",
+      "status": "doing",
+      "priority": "P2",
+      "task": "A1 12/35 / A2 8/32",
+      "sourceRow": 5,
+      "sourceColumn": 17
+    },
+    {
+      "date": "2026-07-31",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖",
+      "item": "五个个性化包表3/表4",
+      "status": "doing",
+      "priority": "P2",
+      "task": "做表，产出物：语料包#3的上传表格",
+      "sourceRow": 14,
+      "sourceColumn": 17
+    },
+    {
+      "date": "2026-07-31",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖,实习生",
+      "item": "QA/配课",
+      "status": "todo",
+      "priority": "P1",
+      "task": "语料包#1，预览包QA完 / 内容ready🚩",
+      "sourceRow": 15,
+      "sourceColumn": 17
+    },
+    {
+      "date": "2026-08-03",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖",
+      "item": "五个个性化包表3/表4",
+      "status": "doing",
+      "priority": "P2",
+      "task": "做表，产出物：语料包#3的上传表格",
+      "sourceRow": 14,
+      "sourceColumn": 18
+    },
+    {
+      "date": "2026-08-04",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖",
+      "item": "五个个性化包表3/表4",
+      "status": "doing",
+      "priority": "P1",
+      "task": "做表，产出物：语料包#3的上传表格，下班前提交王利生资源",
+      "sourceRow": 14,
+      "sourceColumn": 19
+    },
+    {
+      "date": "2026-08-05",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖",
+      "item": "五个个性化包表3/表4",
+      "status": "doing",
+      "priority": "P2",
+      "task": "做表，产出物：语料包#4的上传表格",
+      "sourceRow": 14,
+      "sourceColumn": 20
+    },
+    {
+      "date": "2026-08-05",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖,实习生",
+      "item": "QA/配课",
+      "status": "todo",
+      "priority": "P2",
+      "task": "审校语料包#2音频、图片",
+      "sourceRow": 15,
+      "sourceColumn": 20
+    },
+    {
+      "date": "2026-08-06",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖",
+      "item": "五个个性化包表3/表4",
+      "status": "doing",
+      "priority": "P2",
+      "task": "做表，产出物：语料包#4的上传表格",
+      "sourceRow": 14,
+      "sourceColumn": 21
+    },
+    {
+      "date": "2026-08-06",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖,实习生",
+      "item": "QA/配课",
+      "status": "todo",
+      "priority": "P1",
+      "task": "审校语料包#2音频、图片 / 下班前提交王利上传🚩",
+      "sourceRow": 15,
+      "sourceColumn": 21
+    },
+    {
+      "date": "2026-08-07",
+      "project": "715课程走查维护/报错管理",
+      "language": "日语",
+      "owner": "实习生",
+      "item": "走查维护/报错管理",
+      "status": "doing",
+      "priority": "P2",
+      "task": "A1 20/35 / A2 12/32",
+      "sourceRow": 5,
+      "sourceColumn": 22
+    },
+    {
+      "date": "2026-08-07",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖",
+      "item": "五个个性化包表3/表4",
+      "status": "doing",
+      "priority": "P1",
+      "task": "做表，产出物：语料包#4的上传表格，下班前提交王利生资源",
+      "sourceRow": 14,
+      "sourceColumn": 22
+    },
+    {
+      "date": "2026-08-07",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖,实习生",
+      "item": "QA/配课",
+      "status": "todo",
+      "priority": "P2",
+      "task": "语料包#2组课",
+      "sourceRow": 15,
+      "sourceColumn": 22
+    },
+    {
+      "date": "2026-08-10",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖",
+      "item": "五个个性化包表3/表4",
+      "status": "doing",
+      "priority": "P2",
+      "task": "做表，产出物：语料包#5的上传表格",
+      "sourceRow": 14,
+      "sourceColumn": 23
+    },
+    {
+      "date": "2026-08-10",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖,实习生",
+      "item": "QA/配课",
+      "status": "todo",
+      "priority": "P1",
+      "task": "语料包#2，预览包QA完 / 内容ready🚩",
+      "sourceRow": 15,
+      "sourceColumn": 23
+    },
+    {
+      "date": "2026-08-11",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖",
+      "item": "五个个性化包表3/表4",
+      "status": "doing",
+      "priority": "P2",
+      "task": "做表，产出物：语料包#5的上传表格",
+      "sourceRow": 14,
+      "sourceColumn": 24
+    },
+    {
+      "date": "2026-08-12",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖",
+      "item": "五个个性化包表3/表4",
+      "status": "doing",
+      "priority": "P1",
+      "task": "做表，产出物：语料包#5的上传表格，下班前提交王利生资源",
+      "sourceRow": 14,
+      "sourceColumn": 25
+    },
+    {
+      "date": "2026-08-13",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖,实习生",
+      "item": "QA/配课",
+      "status": "todo",
+      "priority": "P2",
+      "task": "审校语料包#3音频、图片",
+      "sourceRow": 15,
+      "sourceColumn": 26
+    },
+    {
+      "date": "2026-08-14",
+      "project": "715课程走查维护/报错管理",
+      "language": "日语",
+      "owner": "实习生",
+      "item": "走查维护/报错管理",
+      "status": "doing",
+      "priority": "P2",
+      "task": "A1 26/35 / A2 18/32",
+      "sourceRow": 5,
+      "sourceColumn": 27
+    },
+    {
+      "date": "2026-08-14",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖,实习生",
+      "item": "QA/配课",
+      "status": "todo",
+      "priority": "P1",
+      "task": "审校语料包#3音频、图片 / 下班前提交王利上传🚩",
+      "sourceRow": 15,
+      "sourceColumn": 27
+    },
+    {
+      "date": "2026-08-17",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖,实习生",
+      "item": "QA/配课",
+      "status": "todo",
+      "priority": "P2",
+      "task": "语料包#3组课",
+      "sourceRow": 15,
+      "sourceColumn": 28
+    },
+    {
+      "date": "2026-08-18",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖,实习生",
+      "item": "QA/配课",
+      "status": "todo",
+      "priority": "P1",
+      "task": "语料包#3，预览包QA完 / 内容ready🚩",
+      "sourceRow": 15,
+      "sourceColumn": 29
+    },
+    {
+      "date": "2026-08-21",
+      "project": "715课程走查维护/报错管理",
+      "language": "日语",
+      "owner": "实习生",
+      "item": "走查维护/报错管理",
+      "status": "doing",
+      "priority": "P2",
+      "task": "A1 31/35 / A2 26/32",
+      "sourceRow": 5,
+      "sourceColumn": 32
+    },
+    {
+      "date": "2026-08-21",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖,实习生",
+      "item": "QA/配课",
+      "status": "todo",
+      "priority": "P2",
+      "task": "审校音频、图片#4、5",
+      "sourceRow": 15,
+      "sourceColumn": 32
+    },
+    {
+      "date": "2026-08-24",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖,实习生",
+      "item": "QA/配课",
+      "status": "todo",
+      "priority": "P2",
+      "task": "审校音频、图片#4、5",
+      "sourceRow": 15,
+      "sourceColumn": 33
+    },
+    {
+      "date": "2026-08-25",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖,实习生",
+      "item": "QA/配课",
+      "status": "todo",
+      "priority": "P2",
+      "task": "审校音频、图片#4、5",
+      "sourceRow": 15,
+      "sourceColumn": 34
+    },
+    {
+      "date": "2026-08-26",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖,实习生",
+      "item": "QA/配课",
+      "status": "todo",
+      "priority": "P1",
+      "task": "审校音频、图片#4、5 / 下班前提交王利上传🚩",
+      "sourceRow": 15,
+      "sourceColumn": 35
+    },
+    {
+      "date": "2026-08-27",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖,实习生",
+      "item": "QA/配课",
+      "status": "todo",
+      "priority": "P2",
+      "task": "组课#4、5",
+      "sourceRow": 15,
+      "sourceColumn": 36
+    },
+    {
+      "date": "2026-08-28",
+      "project": "个性化内容课表制作&量产",
+      "language": "日语",
+      "owner": "陈颖,实习生",
+      "item": "QA/配课",
+      "status": "todo",
+      "priority": "P1",
+      "task": "语料包#4、5，预览包QA完所有内容 🚩",
+      "sourceRow": 15,
+      "sourceColumn": 37
+    },
+    {
+      "date": "2026-08-31",
+      "project": "715课程走查维护/报错管理",
+      "language": "日语",
+      "owner": "实习生",
+      "item": "走查维护/报错管理",
+      "status": "doing",
+      "priority": "P2",
+      "task": "A1 35/35 / A2 32/32",
+      "sourceRow": 5,
+      "sourceColumn": 38
+    }
+  ],
+  "projectNotesWithoutDates": [
+    {
+      "project": "日韩法西B1大纲知识点脉络&能力出口（待聊）",
+      "owner": "陈颖",
+      "item": "日语B1大纲知识点脉络",
+      "status": "未开启",
+      "sourceRow": 25
+    },
+    {
+      "project": "日韩法西B1大纲知识点脉络&能力出口（待聊）",
+      "owner": "陈颖",
+      "item": "日语B1能力出口",
+      "status": "未开启",
+      "sourceRow": 26
+    },
+    {
+      "project": "动词变位课制作&量产",
+      "owner": "陈颖",
+      "item": "/",
+      "status": "需求暂无",
+      "sourceRow": 34
+    },
+    {
+      "project": "动词变位课制作&量产",
+      "owner": "陈颖,实习生",
+      "item": "/",
+      "status": "需求暂无",
+      "sourceRow": 35
+    },
+    {
+      "project": "四五十音迭代（待聊）",
+      "owner": "陈颖",
+      "item": "未命名事项",
+      "status": "未开启",
+      "sourceRow": 41
+    },
+    {
+      "project": "四五十音迭代（待聊）",
+      "owner": "陈颖,实习生",
+      "item": "未命名事项",
+      "status": "未开启",
+      "sourceRow": 42
+    },
+    {
+      "project": "量产提效",
+      "owner": "陈颖",
+      "item": "未命名事项",
+      "status": "未开启",
+      "sourceRow": 47
+    },
+    {
+      "project": "level跳级测试题制作&量产",
+      "owner": "陈颖",
+      "item": "9套level跳级测试题（知识点选取表+组内对齐+黑盒）",
+      "status": "未开启",
+      "sourceRow": 56
+    },
+    {
+      "project": "level跳级测试题制作&量产",
+      "owner": "陈颖,实习生",
+      "item": "QA/配课",
+      "status": "未开启",
+      "sourceRow": 57
+    }
+  ]
+}
